@@ -1,0 +1,96 @@
+-- Up until now, output has been static data from Python or HTML templates.
+      In Django, data is created in objects, called Models, and is actually tables in a database.
+
+      Create Table (Model)
+            To create a model, navigate to the models.py file in the /members/ folder.
+            Open it, and add a Member table by creating a Member class,
+
+            class Member(models.Model):
+                firstName=models.CharField(max_length=50)
+                lastName=models.CharField(max_length=50)
+
+
+     -- then makemigrations [python file]
+            python manage.py makemigrations app_name[optional]
+
+            Django inserts an id field for your tables, which is an auto increment number (first record gets the value 1, the second record 2 etc.), 
+            this is the default behavior of Django, you can override it by describing your own id field.
+
+
+     -- then create table to the actual datbase 
+            python manage.py migrate 
+
+            --to see the table: 
+                 python manage.py sqlmigrate members 0001
+
+-- insert data 
+       https://www.w3schools.com/django/django_insert_data.php [ see details]
+
+
+       -- open shell 
+            python manage.py shell 
+       -- close shell 
+            ctrl+Z, enter
+
+       -- command in shell
+            from members.models import Member [as we have created Member[firstName,lastName] class ]
+
+            Member.objects.all() [return a queryset ]
+               output: <QuerySet []>
+
+            member = Member(firstName='Avi', lastName='Himel')
+            member.save() [add member]
+
+            Member.objects.all()
+               output: <QuerySet [<Member: Member object (1)>]>
+            Member.objects.all().values()
+               output: <QuerySet [{'id': 1, 'firstName': 'Avi', 'lastName': 'himel'}]>
+
+            -- add multiple members 
+            member1= Member(firstName='joly', lastName='imli')  
+            member2= Member(firstName='Bimla', lastName='bhusani')      
+            member_list=[member1,member2]
+            for x in member_list: [shift+enter]
+            ...    x.save()
+
+-- update data 
+        https://www.w3schools.com/django/django_update_data.php
+
+
+      -- command in shell: 
+            from members.models import Member
+            x = Member.objects.all()[2]  {note: 0 based indexing}
+            x.firstName 
+              'Bimla'
+            
+            x.firstName='Chandra'
+            x.save()
+
+            Member.objects.all().values()
+            <QuerySet [{'id': 1, 'firstName': 'Avi', 'lastName': 'himel'}, {'id': 2, 'firstName': 'joly', 'lastName': 'imli'}, {'id': 3, 'firstName': 'Chandra', 'lastName': 'bhusani'}]>
+
+-- delete data
+        https://www.w3schools.com/django/django_delete_data.php
+
+      -- command in shell: 
+            from members.models import Member
+            x = Member.objects.all()[2]  {note: 0 based indexing}
+            x.firstName 
+              'Chandra'
+            
+            x.delete()
+              output: (1, {'members.Member': 1})
+                        Which tells us how many items were deleted, and from which Model.
+
+
+-- Update the model 
+        https://www.w3schools.com/django/django_update_model.php
+
+        
+        -- update: 
+            class Member(models.Model):
+                firstName=models.CharField(max_length=50)
+                lastName=models.CharField(max_length=50)
+                phone= models.IntegerField(null=true)
+                joined_date=models.DateField(null=true)
+             
