@@ -2,15 +2,17 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>Hello</title>
+        <title>Member Details</title>
     </head>
-    <body>
-        
+    <body>        
         <h2>All Members: </h2>
 
         <ul>
             {% for member in memberList %}
-                <li>{{member.firstName}} {{member.lastName}}</li>
+                <!-- suppose, we are on url: http://127.0.0.1:8000/members/ 
+                        href="details"  visit: http://127.0.0.1:8000/members/details/
+                        href="/details" visit: http://127.0.0.1:8000/details/ -->
+                <li><a href="details/{{member.id}}">{{member.firstName}} {{member.lastName}}</a></li>
             {% endfor %}
         </ul>
         <!-- it will show all members in a list

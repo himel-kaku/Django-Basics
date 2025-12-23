@@ -4,10 +4,18 @@ from django.template import loader
 from .models import Member
 
 # Create your views here.
-def index(request):
-    memberList =Member.objects.all().values() # return a dict of all members
-    template=loader.get_template('memberDetails.html') # don't use 'template/index.html'
+def membersDetails(request):
+    members=Member.objects.all().values()
+    template=loader.get_template('memberDetails.html')
     context={
-        'memberList':memberList
+        'memberList':members
+    }
+    return HttpResponse(template.render(context,request))
+
+def signleMemberDetails(request,id):
+    member=Member.objects.get(id=id)
+    template=loader.get_template('details.html')
+    context={
+        'member':member
     }
     return HttpResponse(template.render(context,request))
