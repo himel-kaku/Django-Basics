@@ -4,6 +4,10 @@ from django.template import loader
 from .models import Member
 
 # Create your views here.
+def mainIndex(request):
+    template=loader.get_template('index.html')
+    return HttpResponse(template.render())
+
 def membersDetails(request):
     members=Member.objects.all().values()
     template=loader.get_template('memberDetails.html')

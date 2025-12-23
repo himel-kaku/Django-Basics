@@ -5,9 +5,11 @@
 {%endblock%}
 
 {%block content %}
+        <p><a href="/">Back to Home</a></p>
+        <br>
         <h1>{{member.firstName}} {{member.lastName}}</h1>
 
         <p>Phone: {{member.phone}}</p>
         <p>Joined Date: {{member.joined_date}}</p>
-        <p>Back to <a href="/members"> Members</a></p>
+        <p>Back to <a href="/members"> members</a></p>
 {% endblock %}
