@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Hello</title>
+    </head>
+    <body>
+        
+        <h2>All Members: </h2>
+
+        <ul>
+            {% for member in memberList %}
+                <li>{{member.firstName}} {{member.lastName}}</li>
+            {% endfor %}
+        </ul>
+        <!-- it will show all members in a list
+         
+            All Members:
+                Avi himel
+                joly imli
+                Chandra bhusani
+        -->
+    </body>
+</html>
