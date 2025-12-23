@@ -1,1 +1,7 @@
 -- we now send models' data to template 
+
+-- shows the all members list and when one will click member show his details
+    
+
+--  make code efficient: [for loading data uder one page avoiding repeated code]
+          https://www.w3schools.com/django/django_master_template.php
