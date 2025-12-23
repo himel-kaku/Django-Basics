@@ -1,0 +1,39 @@
+-- check python version 
+        python --version 
+
+-- to install django, we must have a package called pip 
+        py -m ensurepip --upgrade [to install]
+        pip --version             [to check installed pip version]
+
+-- for each project we must have a virtual environment (venv)
+        https://www.w3schools.com/django/django_create_virtual_environment.php
+
+        -- active venv 
+             .\venv_name\Scripts\activate
+        
+        -- deactive venv [it automatically deactives, when we close vs code]
+             deactive
+
+     ## activate it everytime, when enter
+
+
+                What is venv (virtual environment)?
+
+                        venv is a separate Python environment
+                        It has its own Python + pip + packages
+                        Keeps project dependencies isolated (no conflicts)
+
+                        Example:
+                                Project A → Django 3.2
+                                Project B → Django 5.0
+                        Both can exist safely using different venvs.
+                ## install django for each project        
+
+-- install django 
+        https://www.w3schools.com/django/django_install_django.php
+
+
+-- create a django project 
+        django-admin startproject prject_name 
+
+        
