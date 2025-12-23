@@ -34,6 +34,7 @@
 
 
 -- create a django project 
-        django-admin startproject prject_name 
+        django-admin startproject prject_name [tennis_club for this project I given]
 
-        
+-- create a app 
+        E:\website\django_W3School\tennis_club> python manaye.py startapp members
