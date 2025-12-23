@@ -6,3 +6,6 @@ class Member(models.Model):
     lastName=models.CharField(max_length=50)
     phone=models.IntegerField(null=True)# as we have inserted some Member objects' data before adding this field
     joined_date=models.DateField(null=True)
+
+    # def __str__(self):
+    #     return f"{self.firstName}" 

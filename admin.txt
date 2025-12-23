@@ -1,0 +1,36 @@
+-- admin controls all datas 
+    https://www.w3schools.com/django/django_admin.php
+
+    createAdminUser 
+       https://www.w3schools.com/django/django_admin_create_user.php
+
+       using command: 
+          python manage.py createsuperuser 
+          username: 
+          email:
+          password: ...
+
+
+    -- now, visit: http://127.0.0.1:8000/admin/ 
+          but, it now showing our created models [Member]
+           
+          -- we need to register Member model 
+
+    -- we will see now models as Member.object(1),...
+          https://www.w3schools.com/django/django_admin_set_list_display.php 
+
+          but, identify them as we wish like with firstName 
+             
+        Method 1: 
+             class Member(models.Model):
+                 ...
+
+                def __str__(self):
+                    return f"{self.firstName}"
+
+        Method 2: 
+             see admin.py
+
+
+-- now, admin can add new member,update, or delete member 
+                   
