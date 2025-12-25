@@ -1,0 +1,46 @@
+https://www.w3schools.com/django/django_queryset.php
+
+-- QuerySet
+
+    objects.all()
+        Returns model instances (full objects)
+        Type: QuerySet<Model>
+        Access fields with dot notation
+
+        members = Member.objects.all()
+        members[0].firstName
+
+
+    objects.all().values()
+        Returns dictionaries
+        Type: QuerySet<dict>
+        Keys are field names
+
+        members = Member.objects.all().values()
+        members[0]['firstName']
+
+    ### But, in template both samely access,
+            {{member.firstName}} for both .all() and .all().values()
+
+
+
+    Member.objects.values_list('firstName') # return a list of tuples of firstName 
+                                     #  [('Avi',), ('joly',), ('Chandra',)]
+
+    Member.objects.values_list('firstName', flat=True) # return a list  ['Avi', 'joly', 'Chandra']
+    
+
+    Member.objects.values('firstName') #  [{'firstName': 'Avi'}, {'firstName': 'joly'}, {'firstName': 'Chandra'}]
+
+    
+    ## filter()
+           Member.objects.filter(firstName='Avi').values()
+
+           Member.objects.filter(firstName='Avi').values_list('firstName', flat=True) #  ['Avi']
+
+    ## order_by()
+
+
+
+
+    
