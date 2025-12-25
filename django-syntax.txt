@@ -1,0 +1,125 @@
+See detials: 
+   https://www.w3schools.com/django/django_template_variables.php
+
+
+-- django Variable: 
+      in template, we can render a variable using {{}} brackets 
+
+        index.html: 
+          <h1> Welcome, {{firstName}} to Bangladesh</h1>
+
+        views.py: 
+          def index(request):
+             template=loader.get_template(index.html)
+             context={
+                'firstName': 'Amal'
+             }
+             return HttpResponse(template.render(context,request))
+
+        
+        // we can also create our own variable value using with
+             index.html: 
+                 {% with firstName="Amal"}
+                    <h1> Welcome, {{firstName}} to Bangladesh</h1>
+                 {% endwith %}
+
+
+-- django tags: 
+        you can perform programming logic like executing if statements and for loops.
+            These keywords, if and for, are called "template tags" in Django.
+            To execute template tags, we surround them in {% %} brackets.
+
+            -- if else 
+                # 
+                    {% if greeting==1 %}
+                    <p>Hello</p> 
+                    {%endif%}
+
+                #
+                    {% if age>50 %}
+                    Hey, old man
+                    {% elif age>18 %}
+                    Hey, man 
+                    {% else %}
+                    Hi, boy 
+                    {% endif %}
+
+                #  check if a variable is not empty
+                    {% if memberList %} 
+                       MemberList is not empty or this is sent successfully 
+                    {% endif %}
+                
+                # 
+                   {% if (greeting == 1 and day == "Friday") or greeting == 5 %}
+
+                #  check an item is present in an object 
+                        {% if 'Banana' in fruits %}
+                            <h1>Hello</h1>
+                            {% else %}
+                            <h1>Goodbye</h1>
+                        {% endif %} 
+
+                *** details: 
+                       https://www.w3schools.com/django/django_tags_if.php
+                   
+                   
+            -- for loop 
+                <ul>
+                    {% for x in mymembers %}
+                        <li>{{ x.firstname }}</li>
+                    {% endfor %}
+                </ul>
+
+
+            -- block 
+                 Define a section in a master template that should be replaced by a section in a child template 
+                    master.html: 
+                        <!DOCTYPE html>
+                        <html>
+                        <body>
+                        <h1>Welcome</h1>
+
+                            {% block userinfo %}
+                            <h2>Not registered yet</h2>
+                            {% endblock %}
+
+                        </body>
+                        </html>
+
+                    childTemplate.html: 
+                        {% extends "master.html" %}
+
+                        {% block userinfo %}
+                            <h2>John Doe</h2>
+                            <p>Explorer of life.</p>
+                        {% endblock %}
+
+            -- cycle: 
+                  Add a new color for each iteration in a for loop
+                    <ul>
+                        {% for x in fruits %}
+                        <li style='color:{% cycle 'red' 'green' 'blue' 'pink' %}'>
+                            {{ x }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+            -- include:
+
+                index.html:  
+                    <!DOCTYPE html>
+                    <html>
+                    <body>
+
+                        {% include "mymenu.html" %}
+
+                        <h1>Welcome</h1>
+                    </body>
+                    </html>
+
+                mymenu.html: 
+                    <div> HOME | ABOUT | FORUM </div>
+
+                output:   
+                    HOME | ABOUT | FORUM
+                    Welcome
