@@ -23,3 +23,7 @@ def signleMemberDetails(request,id):
         'member':member
     }
     return HttpResponse(template.render(context,request))
+
+def test(request):
+    template=loader.get_template('test.html')
+    return HttpResponse(template.render())

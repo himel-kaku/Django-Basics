@@ -1,4 +1,6 @@
 {% comment %} all data load on this page {% endcomment %}
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -7,6 +9,8 @@
             {%block title%}
             {%endblock%}
         </title>
+        {% comment %} this fetch myGlobalStaticFiles/index.css {% endcomment %}
+        <link rel="stylesheet" href="{% static 'index.css' %}">
     </head>
     <body>
         {% block content %}

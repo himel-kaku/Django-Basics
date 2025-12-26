@@ -5,4 +5,5 @@ urlpatterns=[
     path('',views.mainIndex, name='index'),
     path('members/', views.membersDetails, name='members'),
     path('members/details/<int:id>', views.signleMemberDetails, name='details'),
+    path('test/',views.test, name='test')
 ]

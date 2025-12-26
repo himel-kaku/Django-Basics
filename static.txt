@@ -1,0 +1,35 @@
+https://www.w3schools.com/django/django_add_static_files.php
+
+
+-- we need to load css, image, etc files
+        1. create static folder in the app 
+        2. create all css, image here 
+        3. load these static files  
+             using: 
+                {% load static %}
+                <link rel="stylesheet" href="{% static "css_filename.css" %}"
+
+        4. But, the server will fail to load it when DEBUG is False 
+             solution: using a third party app 
+                       use WhiteNoise, which is a Python library, built for serving static files.
+                           
+                            pip install whitenoise
+                            
+                            https://www.w3schools.com/django/django_static_whitenoise.php
+
+-- Collect static files [everyTime, when we make any update, ]
+     To collect all necessary static files for your project, start by specifying a STATIC_ROOT property in the settings.py file.
+          This specifies a folder where you want to collect your static files.
+          You can call the folder whatever you like, we will call it ProductionFiles :
+            in settings.py: 
+              STATIC_ROOT = BASE_DIR / 'ProductionFiles'
+
+       -- command : to collect all static files to StaticFiles folder 
+            python manage.py collectstatic
+
+-- add global static files so that all can share it 
+     https://www.w3schools.com/django/django_add_global_static_files.php
+
+
+
+          

@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-=hfr(2dvh_agry5#&gs8crm6axuxvxe4rwqey-&ly91#4(0gwd'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False # for readworld deployment we need to set it to false
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*'] # for any host local or remote
 
 
 # Application definition
@@ -48,6 +48,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware'
 ]
 
 ROOT_URLCONF = 'tennis_club.urls'
@@ -115,4 +116,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
+STATIC_ROOT = BASE_DIR / 'ProductionFiles'
 STATIC_URL = 'static/'
+
+STATICFILES_DIRS =[
+    BASE_DIR / 'myGlobalStaticFiles',
+]
