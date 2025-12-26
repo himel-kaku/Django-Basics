@@ -16,8 +16,8 @@ def membersDetails(request):
     }
     return HttpResponse(template.render(context,request))
 
-def signleMemberDetails(request,id):
-    member=Member.objects.get(id=id)
+def signleMemberDetails(request,slug):
+    member=Member.objects.get(slug=slug)
     template=loader.get_template('details.html')
     context={
         'member':member
