@@ -1,0 +1,28 @@
+
+see online server host and connect to a database: 
+    https://www.w3schools.com/django/django_db_postgresql_intro.php
+
+
+-- Connect project with mysql workbench
+      mysql workbench: 
+         1. create a new schema/database [for this, I gave django_db name]
+        
+      in django project: 
+         2. connect it with project by set DATABASE on settings.py
+         3. INSTALL mysqlclient 
+             pip install mysqlclient
+         4. then, migrate all to the databases
+
+-- we can see that there is no members in database 
+     insert new members in the column using admin
+     -- also create superuser again to login admin
+           username: Avi
+           email   : avijidroyhimel@gmail.com 
+           password: 1234
+
+           
+-- Deploy the project to make it public: 
+        https://www.w3schools.com/django/django_deploy_provider.php
+
+
+
