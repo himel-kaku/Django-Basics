@@ -10,9 +10,13 @@
             {%endblock%}
         </title>
         {% comment %} this fetch myGlobalStaticFiles/index.css {% endcomment %}
-        <link rel="stylesheet" href="{% static 'index.css' %}">
+        <link rel="stylesheet" href="{% static 'myStyles.css' %}">
     </head>
     <body>
+        <div class="topNav">
+            <a href='/'>Home</a>
+            <a href='/members'>Members</a>
+        </div>
         {% block content %}
         {% endblock %}
     </body>
